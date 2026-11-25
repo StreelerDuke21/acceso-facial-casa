@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Residentes</h2>
+    <a href="/add" class="btn btn-success">+ Agregar residente</a>
+</div>
+<div class="card shadow-sm">
+    <div class="card-body">
+        {% if residents %}
+        <table class="table">
+            <thead><tr><th>Nombre</th><th>Encodings</th><th>Acciones</th></tr></thead>
+            <tbody>
+            {% for name, count in residents %}
+            <tr>
+                <td>{{ name }}</td>
+                <td>{{ count }}</td>
+                <td>
+                    <a href="/remove/{{ name }}" class="btn btn-danger btn-sm" onclick="return confirm('¿Eliminar a {{ name }}?')">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-muted">No hay residentes registrados. Agrega el primero.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
